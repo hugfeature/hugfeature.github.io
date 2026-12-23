@@ -1,0 +1,14 @@
+{% assign exercise = site.data.practice[page.url] %}
+{% if exercise %}
+<section class="field-exercise" aria-labelledby="practice-title">
+  <p class="eyebrow">读完试一题</p>
+  <h2 id="practice-title">{{ exercise.question | escape }}</h2>
+  <p>{{ exercise.scenario | escape }}</p>
+  <details>
+    <summary>展开参考判断</summary>
+    <p>{{ exercise.answer | escape }}</p>
+    <p>{{ exercise.limit | escape }}</p>
+    <a href="{{ exercise.next | relative_url }}">{{ exercise.label | escape }} →</a>
+  </details>
+</section>
+{% endif %}

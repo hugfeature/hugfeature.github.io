@@ -1,0 +1,35 @@
+/harness/agent-testing-itself/:
+  question: 有了收货凭证号，就能证明这次收货成功吗？
+  scenario: Agent 交出一张订单截图和一个真实存在的凭证号。采购订单共 10 件，本次应收 6 件。你会先查什么？
+  answer: 先按凭证号回查关联的订单行、物料、仓库和数量，确认凭证属于本次操作，而且没有被冲销。再核对待收数量和库存流水。假设此前没有收货，也没有其他变动，待收应为 4 件。
+  limit: 拿一张同物料、不同订单的旧凭证试一下。如果验收仍能过，说明它只查了凭证存在，没核实凭证属于谁。
+  next: /harness/agent-evidence-contract/
+  label: 给下一次任务写一份证据清单
+/reliability/ai-app-built-but-not-working/:
+  question: 解锁之后才看见通知，能确定是哪一步出了问题吗？
+  scenario: 设定 15 分钟后提醒，锁屏放置 20 分钟。解锁时，一条通知出现在屏幕上。
+  answer: 分别记录约定触发时间、后台任务实际启动时间、系统接收通知的时间和用户首次看到通知的时间。先找出哪两个时间点之间出现了延迟。
+  limit: 只有解锁时的截图，无法区分调度晚了、通知被延后展示，还是用户解锁后才注意到。缺哪段记录，就把那段原因留待核实。
+  next: /harness/trace-is-not-just-logs/
+  label: 看一次执行要留哪些时间和状态记录
+/eval/review-test-plan-before-generating-cases/:
+  question: “重复提交不产生重复订单”能直接展开成用例吗？
+  scenario: 需求只有这一句话。测试方案写了“连续点击两次提交，页面提示成功”。评审时，你还要追问什么？
+  answer: 先确认系统凭什么识别同一次提交。双击、超时后重试、两次购买相同商品，业务含义可能不同。把前两种请求的关联方式和最后一种合法购买的边界分别写清，再约定在哪儿核对订单数量。
+  limit: 页面只弹一次提示，后台仍可能生成两张单。识别规则待确认时，保留场景和待确认项，不要替需求编一个时间窗口。
+  next: /eval/test-case-gate-dependency-scope/
+  label: 只拦住依赖这条未知规则的用例
+/harness/verification-loops-and-budget-exhaustion/:
+  question: 连续两轮都失败了，要不要准许第三轮？
+  scenario: 第一轮页面超时。第二轮查到了同一请求的订单号，但下游状态仍是处理中。有人建议把创建流程再跑一遍。
+  answer: 第二轮已经排除了“没有创建订单”这个假设。下一步用已有订单号查询下游状态，给等待设置上限，并留下最后一次查询的时间和结果。
+  limit: 如果下一轮只能重复提交订单，它会增加重复写入的风险。先写明下一次查询能排除哪个假设，再决定是否值得消耗预算。
+  next: /harness/long-running-agent-runtime-contract/
+  label: 任务暂停以后，怎样从现有订单接着查
+/harness/what-is-agent-harness/:
+  question: 模型说“这次可以重试”，工具就该执行吗？
+  scenario: 第一次写入超时，查询接口暂时不可用。现有工具只有“提交”和“结束”两个动作。
+  answer: 为结果未知的操作保留请求编号和参数摘要，暂停新的写入，允许稍后回查或交给人接手。在服务端确实提供幂等保障时，才按约定复用原请求标识重试。
+  limit: 可以用模拟工具返回一次超时，观察模型再次要求提交时，执行层能否拦住第二次写入。这个实验只验证执行约束，真实订单状态仍要另查。
+  next: /harness/tool-failure-timeout-retry-budget-side-effect/
+  label: 细看工具超时后的处理选择

@@ -7,8 +7,8 @@ layout: post
 title: "生成了测试用例，为什么还是测不出计算错误？"
 description: "计算类测试首先需要可信的公式与判据，再用能够区分正确和错误算法的数据形成用例。通过合成金额示例，拆解公式获取、独立预期计算和页面执行之间的关系。"
 date: 2026-10-08 08:58:00 +0800
-updated: 2026-10-08 09:53:49 +0800
-last_modified_at: 2026-10-08 09:53:49 +0800
+updated: 2026-12-23 21:25:00 +0800
+last_modified_at: 2026-12-23 21:25:00 +0800
 categories: [AI-Eval, Agent-Reliability]
 permalink: /eval/calculation-test-oracles-and-data/
 tags: [ai-eval, agent-reliability, failure-regression, quality-gate]
@@ -95,6 +95,8 @@ series_order: 13
 | 2 | 100.00 | 0.00 | 10% | 220.00 | 220.00 | 不能 |
 | 2 | 100.00 | 30.00 | 0% | 170.00 | 170.00 | 不能 |
 | 2 | 100.00 | 30.00 | 10% | 187.00 | 190.00 | 能 |
+
+{% include fee-demo.html %}
 
 前两组数据可以验证相应场景，但不足以发现这里假设的顺序错误。
 

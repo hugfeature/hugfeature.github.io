@@ -1,0 +1,15 @@
+<section id="fee-demo" class="field-exercise" hidden aria-label="计算顺序对比">
+  <p class="eyebrow">动手试算 · 原价 200 元</p>
+  <p>先把优惠调到 0，再调回 30 元。只看最终金额，你能分辨哪种算法收错了钱吗？</p>
+  <label for="discount">整单优惠 <strong id="discount-value">30 元</strong></label>
+  <input id="discount" type="range" min="0" max="200" value="30" step="1">
+  <label for="rate">服务费率 <strong id="rate-value">10%</strong></label>
+  <input id="rate" type="range" min="0" max="30" value="10" step="1">
+  <div class="fee-amounts">
+    <div>按优惠后金额计费<strong id="net-fee"></strong></div>
+    <div>误按原价计费<strong id="gross-fee"></strong></div>
+  </div>
+  <p id="fee-result" aria-live="polite"></p>
+  <button type="button" id="reset-fee">恢复 30 元优惠、10% 费率</button>
+</section>
+<script src="{{ '/assets/js/fee-demo.js' | relative_url }}" defer></script>
