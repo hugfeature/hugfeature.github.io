@@ -3,8 +3,8 @@ layout: post
 title: "我让 Agent 测业务，它却给自己写了 3 万行测试代码"
 description: "让 Agent 去测 ERP，为什么它忙着给自己的框架跑回归？从一次持续 14 天的项目复盘，谈谈怎样用真实单据和独立取证判断业务测试做到了哪一步。"
 date: 2026-12-23 18:40:00 +0800
-updated: 2026-12-23 18:40:00 +0800
-last_modified_at: 2026-12-23 18:40:00 +0800
+updated: 2026-12-23 18:50:00 +0800
+last_modified_at: 2026-12-23 18:50:00 +0800
 categories: [Agent-Harness, Agent-Reliability, AI4SE]
 permalink: /harness/agent-testing-itself/
 tags: [agent-harness, agent-reliability, trace-evidence, failure-regression, quality-gate]
@@ -12,9 +12,9 @@ series: agent-harness
 series_order: 22
 image: /assets/images/agent-testing-itself.jpg
 related_posts:
-  - /harness/verification-report-provenance/
-  - /harness/long-running-agent-runtime-contract/
-  - /enterprise/agent-business-process-contract/
+  - /reliability/ai-app-built-but-not-working/
+  - /harness/verification-loops-and-budget-exhaustion/
+  - /harness/agent-evidence-contract/
 ---
 
 <img src="{{ page.image | relative_url }}" width="1921" height="819" loading="lazy" decoding="async" style="max-width: 100%; height: auto;" alt="测试全绿了，业务测了吗？机器人给自己的测试单盖满绿勾，一旁的业务单还是空白。">

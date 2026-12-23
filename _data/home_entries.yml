@@ -1,12 +1,18 @@
-- title: AI 生成用例，为什么测不出计算错误？
-  description: 从公式来源、独立预期和数据区分度检查用例是否有效。
+- title: 测试全绿了，业务测了吗？
+  description: Agent 给自己写了 3 万行测试代码。拿一张采购单，看看它究竟验证了什么。
+  url: /harness/agent-testing-itself/
+- title: 打包成功了，为什么手机没响？
+  description: 测试按钮能发通知，定时提醒却没响。再试一次覆盖升级，又发现了新问题。
+  url: /reliability/ai-app-built-but-not-working/
+- title: 两种算法都算出 220 元，怎么测？
+  description: 换一组数据，让正确结果 187 元和错误结果 190 元分开。文末有可运行的示例。
   url: /eval/calculation-test-oracles-and-data/
-- title: 需求不完整，用例生成就必须停吗？
-  description: 区分可评审草稿与正式测试依据，保留未知项及影响范围。
-  url: /eval/test-case-gates-with-incomplete-requirements/
-- title: Agent 卡住或反复重试，怎么办？
-  description: 用进展证据、停止条件与恢复检查约束无人值守执行。
-  url: /harness/bounded-autonomy-for-agents/
-- title: Agent Harness 是什么？
-  description: 从模型调用到工具、状态和执行边界，建立入门认识。
+- title: 几百条用例，评审该从哪儿看？
+  description: 先看场景、风险和预期依据。找出漏测的业务，再决定哪些用例值得展开。
+  url: /eval/review-test-plan-before-generating-cases/
+- title: Agent 一直在重试，还要等吗？
+  description: 对比前后两轮，看看多查清了什么，再决定继续、暂停还是换个办法。
+  url: /harness/verification-loops-and-budget-exhaustion/
+- title: 第一次搭 Agent，哪些事要交给程序？
+  description: 从一次工具调用看起，弄清谁检查权限、谁保存结果、谁决定停止。
   url: /harness/what-is-agent-harness/

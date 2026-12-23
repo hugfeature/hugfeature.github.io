@@ -1,31 +1,30 @@
 ---
-related_posts:
-  - /eval/why-leaderboard-is-not-enough/
-  - /eval/model-eval-vs-agent-eval/
-  - /eval/how-to-build-business-eval-dataset/
 layout: post
 title: "大模型评测到底在评什么？Benchmark、Eval、业务评测一次讲清"
 date: 2026-09-23 08:40:00 +0800
 categories: [AI-Eval, Model-Evaluation]
 permalink: /eval/what-is-model-evaluation/
-description: "大模型评测不只是跑 Benchmark。本文拆开公开基准、模型能力评测、业务 Eval、自动 Grader 与持续回归，给出一套工程化评测框架。"
+description: "两个模型都能生成测试用例，哪个更值得上线？先确定什么算漏测和误判，再选择样本、评分方法和复核方式。"
 tags: ["ai-eval", "model-evaluation", "llm-eval", "benchmark", "llm-as-a-judge"]
 series: ai-eval
 series_order: 1
+updated: 2026-12-23 18:50:00 +0800
+last_modified_at: 2026-12-23 18:50:00 +0800
+related_posts:
+  - /eval/calculation-test-oracles-and-data/
+  - /eval/how-to-build-business-eval-dataset/
+  - /eval/eval-metrics-beyond-pass-rate/
 ---
 
-> **AI Eval 系列 #01**  
-> 从模型评测开始，一路进入业务 Eval、Agent Eval、Failure Corpus 和持续回归。
+假设给两个模型同一条金额计算规则。一个生成了 20 条用例，另一个只生成了 3 条。评审时，你会先看哪一列？
 
-“大模型评测”这个词现在很容易混在一起。
+我会先看测试数据。假如服务费应该按优惠后的金额计算，而那 20 条都没有整单优惠，程序无论按原价还是优惠后金额收服务费，答案都一样。另一组只要有一条同时带优惠和服务费，就有机会把两种算法分开。
 
-有人说的是 MMLU、GPQA、SWE-bench 这类公开 Benchmark；有人说的是不同模型之间的横向比较；还有一些团队说 Eval，真正想解决的却是：
+[这篇计算用例的例子](/eval/calculation-test-oracles-and-data/)里，正确算法算出 187 元，错误算法算出 190 元。差的 3 元，恰好回答了一个比“生成了多少条”更有用的问题。
 
-**这个模型换到我的业务里，到底会不会更好？**
+**如果程序真的算错了，这组用例能让我们发现吗？**
 
-这三件事有关，但不是一回事。
-
-如果只盯着公开排行榜，很容易得到一个看起来精确、实际上无法直接指导生产决策的数字。
+这只是评测的一项。要决定是否换模型，还得看别的规则有没有漏掉、预期从哪里来、用例能否执行。接下来把公开基准、模型能力和业务任务分开讨论。
 
 ## 一、先把三个概念拆开
 

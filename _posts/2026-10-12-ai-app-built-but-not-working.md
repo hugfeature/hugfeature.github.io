@@ -1,12 +1,16 @@
 ---
 layout: post
 title: "AI 说 App 做好了，我装上却收不到通知"
-description: "一次 AI 辅助开发定时提醒 App 的真实复盘：构建成功、测试通知成功不等于锁屏定时提醒可用；APK 签名一致性也决定了用户能否无损升级。"
+description: "手机能收到手动触发的测试通知，等到约定时间却没响。再试一次覆盖安装，才发现升级时还可能丢设置。"
 date: 2026-10-12 07:30:00 +0800
-updated: 2026-10-12
-last_modified_at: 2026-10-12
+updated: 2026-12-23 18:50:00 +0800
+last_modified_at: 2026-12-23 18:50:00 +0800
 tags: [agent-reliability, ai-eval, failure-regression, quality-gate]
 permalink: /reliability/ai-app-built-but-not-working/
+related_posts:
+  - /harness/agent-testing-itself/
+  - /harness/agent-evidence-contract/
+  - /harness/failure-to-regression-case/
 ---
 
 最开始，AI 告诉我 App 已经做好了。

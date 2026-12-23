@@ -1,5 +1,5 @@
 ---
 layout: home
 title: runtime质量论
-description: 记录 AI 自动生成测试用例、智能体执行卡住与结果验证中的工程问题。通过 Agent Harness、AI Eval 和失败回归，让执行过程与交付结果可以核对。
+description: 从 ERP 测试、手机提醒和长任务的真实经历出发，记录如何判断 Agent 做了什么、哪些结果可以复核，以及怎样把失败变成回归用例。
 ---

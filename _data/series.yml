@@ -1,8 +1,8 @@
 - id: agent-harness
   title: Agent Harness：从入门到 Reliability
   url: /harness/
-  description: 从基础概念、运行机制到 Trace、Eval、Failure Regression 与 Quality Gate，逐步建立可验证的 Agent 执行系统。
+  description: 一笔操作超时了，能直接重试吗？沿着一次工具调用，学会控制执行、保存现场，再到业务系统核实结果。
 - id: ai-eval
   title: AI Eval：从大模型评测到 Agent Reliability
   url: /eval/
-  description: 从 Benchmark、业务 Eval、Dataset 和 LLM-as-a-Judge，逐步进入 Agent Eval、Trace Grading、Failure Corpus、Regression 与 Quality Gate。
+  description: 模型换了，生成的用例多了一倍，怎么判断质量有没有提高？从选样本、定预期到检查漏测和误判。

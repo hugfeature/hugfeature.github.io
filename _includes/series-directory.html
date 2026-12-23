@@ -1,0 +1,10 @@
+{% assign chapters = site.posts | where: 'series', include.track | sort: 'series_order' %}
+{% assign newest = chapters | sort: 'date' | last %}
+<p class="meta">共 {{ chapters.size }} 篇{% if newest %} · 最近发布 {{ newest.date | date: '%Y.%m.%d' }}{% endif %}</p>
+{% for chapter in chapters %}
+  {% assign heading = include.groups | where: 'start', chapter.series_order | first %}
+  {% if heading %}<h2>{{ heading.name | escape }}</h2>{% endif %}
+  {% assign chapter_note = site.data.chapter_notes[chapter.url] %}
+  <h3><span class="muted">#{% if chapter.series_order < 10 %}0{% endif %}{{ chapter.series_order }} </span><a href="{{ chapter.url | relative_url }}">{{ chapter.title | escape }}</a></h3>
+  <p>{{ chapter_note | default: chapter.description | escape }}</p>
+{% endfor %}

@@ -2,8 +2,14 @@
 layout: post
 title: "用户授权了 Agent，为什么它仍然没有权力执行？"
 date: 2026-09-25 10:00:00 +0800
-description: "Agent 的权限不是一个布尔值。真正可靠的 Harness，需要把用户、Agent、工具、目标系统和副作用连成可验证的授权链。"
-tags: [Agent Reliability, Agent Harness, Trace, Evidence, Security, Quality Gate]
+description: "工具可用、用户同意、目标系统允许，是三个不同的问题。沿着一次操作，逐项核对授权范围、执行身份与实际影响。"
+tags: [agent-reliability, agent-harness, trace-evidence, security, quality-gate]
+updated: 2026-12-23 18:50:00 +0800
+last_modified_at: 2026-12-23 18:50:00 +0800
+related_posts:
+  - /harness/tool-failure-timeout-retry-budget-side-effect/
+  - /harness/long-running-agent-runtime-contract/
+  - /enterprise/agent-business-process-contract/
 ---
 
 Agent 能调用工具，不代表它有权执行这次动作。

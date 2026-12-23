@@ -2,8 +2,14 @@
 layout: post
 title: "Gate 越多，Agent 越可靠吗？超长任务中的分层门禁设计"
 date: 2026-10-02 10:00:00 +0800
-description: "门禁的目标不是尽早拒绝一切不确定性，而是按风险决定阻断、降级、留证和人工介入。本文给出 Agent 超长任务的分层 Gate 与双策略设计。"
-tags: [Agent Reliability, Agent Harness, Quality Gate, Eval, Failure Regression]
+description: "一条规则缺失，几小时都没有可评审的用例。哪些检查要拦住执行，哪些可以先交草稿、留下问题等人确认？"
+tags: [agent-reliability, agent-harness, quality-gate, ai-eval, failure-regression]
+updated: 2026-12-23 18:50:00 +0800
+last_modified_at: 2026-12-23 18:50:00 +0800
+related_posts:
+  - /eval/test-case-gates-with-incomplete-requirements/
+  - /eval/test-case-gate-dependency-scope/
+  - /eval/review-test-plan-before-generating-cases/
 ---
 
 给 Agent 增加 Gate，通常是为了让它更可靠。

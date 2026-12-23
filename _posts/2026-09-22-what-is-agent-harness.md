@@ -1,33 +1,28 @@
 ---
-related_posts:
-  - /harness/agent-framework-workflow-runtime-harness/
-  - /harness/why-agent-needs-harness/
-  - /harness/build-minimal-agent-harness/
 layout: post
 title: "Agent Harness 是什么？为什么它正在成为 Agent 工程的关键一层"
 date: 2026-09-22 07:50:00 +0800
 categories: [Agent-Harness, Agent-Reliability]
 permalink: /harness/what-is-agent-harness/
-description: "从模型调用、Agent Loop、Tool、Context、State 到 Trace，解释 Agent Harness 在 Agent 系统里到底负责什么。"
+description: "模型建议重试，谁来检查上一笔写入是否已经成功？从一轮工具调用认识 Agent Harness 的职责和边界。"
 tags: ["agent-harness", "agent-reliability", "trace-evidence"]
-updated: 2026-09-22 08:27:38 +0800
-last_modified_at: 2026-09-22 08:27:38 +0800
+updated: 2026-12-23 18:50:00 +0800
+last_modified_at: 2026-12-23 18:50:00 +0800
 series: agent-harness
 series_order: 1
+related_posts:
+  - /harness/build-minimal-agent-harness/
+  - /harness/tool-failure-timeout-retry-budget-side-effect/
+  - /harness/agent-testing-itself/
 ---
 
-> **Agent Harness 系列 #01**  
-> 从入门、工具、实操一路写到 Trace、Failure Regression 和 Quality Gate。
+假设 Agent 提交一张采购订单，等了 30 秒，页面提示超时。模型建议再点一次。
 
-如果把大模型看成 Agent 的“大脑”，那么 **Harness 更像它外面的运行时和控制层**。
+订单可能已经创建，只是响应没回来。也可能请求压根没到。**同一个超时提示，对应两种完全不同的业务状态。**
 
-模型负责判断“下一步想做什么”；Harness 负责把这个判断变成一次真正的执行：准备上下文、暴露工具、执行 Tool Call、维护状态、处理权限、记录 Trace，再把结果送回模型，直到任务结束。
+稳妥的做法是让程序记下这笔请求的编号，先查订单。结果还没查清时，程序限制重复提交，再把查到的状态交回模型。把模型的决定变成受控的操作，正是 **Agent Harness** 的职责之一。
 
-这也是为什么一个能聊天的 LLM，和一个能够连续工作几十分钟甚至几小时的 Agent，中间还差了很大一层工程系统。
-
-这层东西，现在越来越常被叫做：
-
-**Agent Harness。**
+如果想先看代码，可以跳到[用 Python 写一个最小的执行循环](/harness/build-minimal-agent-harness/)。如果关心超时后该怎么处理，可以接着看[工具调用失败后的重试与副作用](/harness/tool-failure-timeout-retry-budget-side-effect/)。
 
 ## 一、先给一个工程化定义
 

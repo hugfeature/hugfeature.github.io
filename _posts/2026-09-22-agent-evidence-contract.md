@@ -1,17 +1,19 @@
 ---
-related_posts:
-  - /harness/trace-is-not-just-logs/
-  - /eval/agent-trace-grading/
-  - /harness/harness-to-quality-gate/
 layout: post
 title: "结果正确就够了吗？给 Agent 设计 Evidence Contract"
 date: 2026-09-22 17:43:00 +0800
 categories: [Agent-Harness, Agent-Reliability]
 permalink: /harness/agent-evidence-contract/
-description: "把 Agent 的“我完成了”升级为可验证结果：定义 Evidence Contract、独立验证、Artifact 引用和 VERIFIED / UNVERIFIED 状态。"
+description: "一次代码修改和一次页面测试，各要留下哪些证据才能验收？用两份清单区分“执行失败”和“结果还没有核实”。"
 tags: ["agent-harness", "evidence", "verification", "agent-reliability"]
 series: agent-harness
 series_order: 12
+updated: 2026-12-23 18:50:00 +0800
+last_modified_at: 2026-12-23 18:50:00 +0800
+related_posts:
+  - /harness/agent-testing-itself/
+  - /reliability/ai-app-built-but-not-working/
+  - /eval/agent-trace-grading/
 ---
 
 > **Agent Harness 系列 #12**  
@@ -58,6 +60,10 @@ build id
 ```
 
 只有 Outcome，没有 Evidence，系统很难做可靠的 Gate。
+
+把这个例子放进[一次 ERP 测试复盘](/harness/agent-testing-itself/)，就能看出证据的边界。假如待验证的是“已经收货 6 件”，上面的代码差异和回归报告就算全部属实，也回答不了这件事。复核者需要拿着订单号找到对应的收货凭证，再确认物料、仓库和数量。
+
+**假如收货根本没发生，我还能不能拿到一模一样的证据？**
 
 ## 二、Evidence Contract 是什么
 

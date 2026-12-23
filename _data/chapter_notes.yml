@@ -1,0 +1,36 @@
+/harness/what-is-agent-harness/: 从模型提出一个动作，到工具真正执行，中间要经过哪些检查？先认识这段程序做的事。
+/harness/agent-framework-workflow-runtime-harness/: 拿到一张架构图，按谁做决定、谁安排流程、谁维持状态来分清几种容易混淆的组件。
+/harness/agent-harness-runtime-tools-2026/: 选工具前，先看哪些状态要自己保存、哪些操作要审批。文中的产品能力以写作时为准。
+/harness/openai-agents-sdk-quickstart/: 给 Agent 接一个工具，限制运行轮次，再用会话保存上下文，最后回看执行记录。
+/harness/smolagents-agent-loop-quickstart/: 对照模型生成代码和直接调用工具这两条路径，看看在哪里限制步数、记录每一步。
+/harness/build-minimal-agent-harness/: 用模拟的模型返回值，亲手把动作解析、规则检查、工具调用和记录串起来。
+/harness/how-agent-loop-works/: 跟踪一轮执行，找出模型的输出在哪里变成动作，工具的结果又怎样影响下一步。
+/harness/why-agent-needs-harness/: 如果模型忘了提示词里的限制，谁来阻止越权调用、无限重试和重复写入？
+/harness/what-should-agent-harness-own/: 哪些事实由运行程序记录，哪些业务判断留给评测方？用职责清单检查自己的设计。
+/harness/trace-is-not-just-logs/: 从一次任务下钻到模型决策、工具调用和状态变化，找出哪一步开始偏离目标。
+/harness/tool-failure-timeout-retry-budget-side-effect/: 请求超时后，先查操作是否已经生效，再决定能否安全地重试。
+/harness/agent-evidence-contract/: 分别给代码修改和页面测试列出验收证据。缺少证据时，把尚未核实的结论单列出来。
+/harness/failure-to-regression-case/: 保留失败现场，缩小复现条件，再写出能判断同一个问题是否重现的规则。
+/harness/harness-vs-eval-platform/: 当多个版本需要公平比较时，运行端要交出哪些记录，评测端又该独立判断什么？
+/harness/harness-to-quality-gate/: 通过率上升了，仍出现一次严重越权。哪些情况必须拦下，哪些适合交给人复核？
+/harness/bounded-autonomy-for-agents/: 下班前交代任务范围、预算和停手条件。第二天接手时，先确认哪些操作已经发生。
+/harness/verification-loops-and-budget-exhaustion/: 一次验证要回答一个具体问题。看看哪些检查可以复用，哪些变化值得重新执行。
+/harness/verification-report-provenance/: 一份通过报告还能沿用吗？核对它对应的代码、模型和 Skill 版本，再决定复测范围。
+/harness/long-running-agent-runtime-contract/: 任务中止时，外部操作可能已经生效。恢复前先核实现场，避免把同一笔业务做两次。
+/enterprise/agent-business-process-contract/: 把业务前提、操作权限、状态变化和验收条件连起来，检查 ERP 测试流程中谁能做主。
+/enterprise/agent-outcome-ledger/: 把重试、人工复核和返工一起记账，按业务真正接受的结果计算成本。
+/harness/agent-testing-itself/: 前台在复盘为什么总改框架，后台还在改。这个案例里，哪份证据能证明采购收货真的发生过？
+/eval/what-is-model-evaluation/: 公开榜单、模型能力测试和业务评测各能回答什么？从一次换模型的决定讲起。
+/eval/why-leaderboard-is-not-enough/: 把候选模型放进同一套业务任务和工具环境，看看高分模型具体输在哪些样本上。
+/eval/model-eval-vs-agent-eval/: 用修复缺陷的例子对比两种评测。除了检查回答，还要追踪工具调用和最终状态。
+/eval/how-to-build-business-eval-dataset/: 从高风险业务和历史失败中选样，写清预期依据，并留一批样本给最后的独立验证。
+/eval/llm-as-a-judge/: 什么任务值得交给模型打分？用人工标注校准评分标准，检查它更偏爱哪类答案。
+/eval/eval-metrics-beyond-pass-rate/: 同一个任务试五次才成功一次，和连续五次都成功，应该怎么计分？
+/eval/offline-vs-online-eval/: 发布前固定样本做比较，上线后寻找原来没想到的失败，再把它们带回下一轮评测。
+/eval/build-failure-corpus/: 一条线上故障要留下哪些上下文、输入和判断条件，别人才能复现并复测？
+/eval/agent-trace-grading/: 允许 Agent 走不同的路径，同时检查每条路径都必须满足的约束。
+/eval/eval-ci-quality-gate/: 先选基线，再决定哪些改动需要重跑评测，遇到偶发失败时怎样处理。
+/eval/test-case-gates-with-incomplete-requirements/: 把可以交付的草稿、必须确认的问题和暂时不能执行的用例分开，保留覆盖率的分母。
+/eval/test-case-gate-dependency-scope/: 沿着一条申请规则找到依赖它的断言，看看共享前提会让哪些用例一起受影响。
+/eval/calculation-test-oracles-and-data/: 两种算法都能算出 220 元。加上整单优惠，187 元和 190 元才暴露出计算顺序的差异。
+/eval/review-test-plan-before-generating-cases/: 评审阶段先检查场景、风险和判断依据，等人确认方向，再让 Agent 展开步骤。

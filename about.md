@@ -17,7 +17,12 @@ eyebrow: ABOUT
 
 ## 从哪里开始阅读
 
-从 [Agent Harness：从入门到 Reliability]({{ '/harness/' | relative_url }}) 开始建立整体认识，再通过[专题与标签]({{ '/tags/' | relative_url }})追踪具体问题。
+如果你也遇到过 AI 说“做完了”，用起来却不对的情况，建议先读两篇复盘。
+
+- [AI 说 App 做好了，我装上却收不到通知](/reliability/ai-app-built-but-not-working/)。从锁屏等待和覆盖升级这两条路径，看看交付时遗漏了什么。
+- [我让 Agent 测业务，它却给自己写了 3 万行测试代码](/harness/agent-testing-itself/)。这次连我设计的多 Agent 协作流程，也给了它偏离目标的机会。
+
+想自己动手，可以从 [Agent Harness](/harness/) 看执行过程，或从 [AI Eval](/eval/) 看怎样设计评测。也可以直接浏览[全部文章](/archive/)。
 
 ## 开源项目
 

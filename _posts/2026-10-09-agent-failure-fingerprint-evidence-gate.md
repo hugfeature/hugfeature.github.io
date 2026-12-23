@@ -2,11 +2,15 @@
 layout: post
 title: "Agent 反复验证却没有收敛：给 Harness 加上失败指纹与证据增量门禁"
 date: 2026-10-09 10:00:00 +0800
-description: "用失败指纹、证据增量和停止条件判断 Agent 重试是否产生有效进展。"
+description: "把验证预算从 4 轮加到 8 轮，失败的还是那 4 项。比较两轮的失败原因和新增证据，判断还有没有必要继续跑。"
 tags: [agent-harness, agent-reliability, trace-evidence, failure-regression, quality-gate]
+updated: 2026-12-23 18:50:00 +0800
+last_modified_at: 2026-12-23 18:50:00 +0800
+related_posts:
+  - /harness/verification-loops-and-budget-exhaustion/
+  - /harness/agent-testing-itself/
+  - /harness/failure-to-regression-case/
 ---
-
-> 建议归入：Agent Harness / Agent Reliability / Trace & Evidence / Failure Regression / Quality Gate
 
 ## 不是所有重试都在推进问题
 
@@ -207,5 +211,5 @@ Agent Reliability 不只是让任务成功，也不只是让失败留下 Trace�
 - [DeepSeek Harness v0.2.1-alpha.1 Release Notes](https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.2.1-alpha.1)
 - [DeepSeek Harness：auto-review 缺少 session header 的问题报告](https://github.com/deepseek-ai/deepseek-harness/discussions/8726)
 - [OpenViking v0.4.23 Release Notes](https://github.com/volcengine/OpenViking/releases/tag/v0.4.23)
-- [runtime质量论：线上失败怎么变成 Failure Corpus？](https://hugfeature.github.io/eval/failure-corpus-to-regression/)
+- [runtime质量论：线上失败怎么变成 Failure Corpus？](/eval/build-failure-corpus/)
 - [runtime质量论：Agent Trace Grading 怎么设计？](https://hugfeature.github.io/eval/agent-trace-grading/)
